@@ -1,3 +1,5 @@
+<a name="绿洲慧写-oasis-writing-前端"></a>
+
 # 绿洲慧写 · 在线工作台前端
 
 从侧栏选择工作区，在中间查看材料和文稿，利用对话面板继续核对问题。这里是网页前端的源码和开发说明。
@@ -11,6 +13,12 @@
 - **页面与导航**　[应用入口](src/app/) · [页面](src/pages/) · [通用组件](src/components/)
 - **工作区**　[核心业务模块](src/modules/workspace/) · [状态管理](src/stores/) · [接口层](src/api/)
 - **开发约定**　[项目依赖和脚本](package.json) · [贡献说明](CONTRIBUTING.md)
+
+## 复用前先核对范围
+
+仓库根目录有 [Apache-2.0 许可](LICENSE)和 [NOTICE](NOTICE)。[包配置](package.json)同时标有 `private: true` 和 `UNLICENSED`。请区分仓库源码、构建产物与第三方素材，分发前向维护者确认具体适用范围。
+
+<a name="快速开始"></a><a name="环境变量"></a><a name="环境要求"></a>
 
 ## 在本地启动
 
@@ -29,6 +37,8 @@ npm run dev
 ```
 
 本地预览生产构建时依次运行 `npm run build` 和 `npm run preview`。开发和构建命令会先同步版本说明。
+
+<a name="技术栈以-packagejson-为准"></a>
 
 <details>
 <summary><strong>技术栈和源码目录</strong></summary>
@@ -67,6 +77,8 @@ src/
 ```
 
 </details>
+
+<a name="开发命令"></a>
 
 <details>
 <summary><strong>开发、检查和测试命令</strong></summary>
