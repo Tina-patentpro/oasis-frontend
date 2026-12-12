@@ -1,43 +1,75 @@
-# 绿洲慧写 (Oasis Writing) 前端
+# 绿洲慧写 · 在线工作台前端
 
-AI 驱动的专利撰写辅助工作区。三栏布局：侧边栏导航 + 中心工作区 + 对话面板。
+从侧栏选择工作区，在中间查看材料和文稿，利用对话面板继续核对问题。这里是网页前端的源码和开发说明。
 
-## 技术栈（以 `package.json` 为准）
+**[进入在线工作台](https://app.oasisintwrite.com/)** · [查看版本记录](public/help/release-notes.md) · [免登录试写交底](https://github.com/Tina-patentpro/oasis-patent-skills/blob/main/docs/inventor-handoff.md)
 
-- **框架:** React 19 + TypeScript 5
-- **构建:** Vite 7
-- **路由:** React Router DOM 7
-- **状态管理:** Zustand 5
-- **动画:** Framer Motion
-- **样式:** Tailwind CSS
-- **内容渲染:** React Markdown、KaTeX、Mermaid
-- **监控:** Sentry、Web Vitals
-- **测试:** Jest、React Testing Library、Playwright
-- **代码规范:** ESLint + Prettier
-- **Git Hooks:** Husky + lint-staged
+在线服务请以实际页面显示的功能、账户权限和费用为准。处理技术材料前先确认使用权限和资料去向。仓库源码与在线部署版本可能不同。
 
-## 环境要求
+## 开发从哪里开始？
 
-- Node.js 20.19.0（见 `.nvmrc`）
-- npm
+- **页面与导航**　[应用入口](src/app/) · [页面](src/pages/) · [通用组件](src/components/)
+- **工作区**　[核心业务模块](src/modules/workspace/) · [状态管理](src/stores/) · [接口层](src/api/)
+- **开发约定**　[项目依赖和脚本](package.json) · [贡献说明](CONTRIBUTING.md)
 
-## 快速开始
+## 在本地启动
+
+准备 Node.js [20.19.0](.nvmrc) 和 npm。在仓库根目录创建本地配置，若已有配置请保留。检查[示例文件](.env.example)，只指向获准的开发环境。
 
 ```bash
-# 安装依赖
-npm install
-
-# 启动开发服务器
-npm run dev
-
-# 构建生产版本
-npm run build
-
-# 预览生产构建
-npm run preview
+npm ci
+# 未创建本地配置时再复制
+cp -n .env.example .env.development
 ```
 
-## 开发命令
+填写 `VITE_API_BASE_URL`，检查客户端标识 `VITE_CLIENT_APP` 和模拟数据选项 `VITE_ENABLE_MOCK`。前端配置中请勿放入私钥。检查完成后启动开发服务器。
+
+```bash
+npm run dev
+```
+
+本地预览生产构建时依次运行 `npm run build` 和 `npm run preview`。开发和构建命令会先同步版本说明。
+
+<details>
+<summary><strong>技术栈和源码目录</strong></summary>
+
+- **框架**　 React 19 + TypeScript 5
+- **构建**　 Vite 7
+- **路由**　 React Router DOM 7
+- **状态管理**　 Zustand 5
+- **动画**　 Framer Motion
+- **样式**　 Tailwind CSS
+- **内容渲染**　 React Markdown、KaTeX、Mermaid
+- **监控**　 Sentry、Web Vitals
+- **测试**　 Jest、React Testing Library、Playwright
+- **代码规范**　 ESLint + Prettier
+- **Git Hooks**　 Husky + lint-staged
+
+## 项目结构
+
+```
+src/
+├── api/          # API 服务层（SDK、客户端、错误处理）
+├── app/          # 应用入口、路由、Provider
+├── components/   # 通用 UI 组件
+├── config/       # 配置（安全策略、环境变量）
+├── constants/    # 常量和应用元信息
+├── hooks/        # 自定义 Hooks
+├── modules/      # 业务模块（workspace 为核心模块）
+├── monitoring/   # Sentry、Web Vitals、业务指标
+├── pages/        # 页面级入口
+├── stores/       # Zustand 全局状态
+├── styles/       # 全局样式
+├── types/        # TypeScript 类型定义
+├── utils/        # 工具函数
+├── workers/      # Web Worker
+└── __tests__/    # 跨模块测试与测试初始化
+```
+
+</details>
+
+<details>
+<summary><strong>开发、检查和测试命令</strong></summary>
 
 | 命令                       | 说明                                   |
 | -------------------------- | -------------------------------------- |
@@ -61,51 +93,17 @@ npm run preview
 | `npm run scripts:test`     | 运行脚本测试                           |
 | `npm run analyze`          | 构建产物分析                           |
 
-## 项目结构
+</details>
 
-```
-src/
-├── api/          # API 服务层（SDK、客户端、错误处理）
-├── app/          # 应用入口、路由、Provider
-├── components/   # 通用 UI 组件
-├── config/       # 配置（安全策略、环境变量）
-├── constants/    # 常量和应用元信息
-├── hooks/        # 自定义 Hooks
-├── modules/      # 业务模块（workspace 为核心模块）
-├── monitoring/   # Sentry、Web Vitals、业务指标
-├── pages/        # 页面级入口
-├── services/     # 兼容或补充服务层
-├── stores/       # Zustand 全局状态
-├── styles/       # 全局样式
-├── types/        # TypeScript 类型定义
-├── utils/        # 工具函数
-├── workers/      # Web Worker
-└── __tests__/    # 跨模块测试与测试初始化
-```
+<details>
+<summary><strong>维护版本记录</strong></summary>
 
-## 质量基线与改进计划
+将用户可读的更新写入 [docs/CHANGELOG.md](docs/CHANGELOG.md)，再运行 `npm run changelog:sync` 同步到 [public/help/release-notes.md](public/help/release-notes.md)。使用 `npm run changelog:check` 核对两份记录。
 
-- 当前健康度基线：`docs/reports/frontend-health-baseline.md`
-- 当前质量打磨计划：`docs/plans/2026-06-05-frontend-improvement-plan.md`
-- 面向用户的版本记录主文件：`docs/CHANGELOG.md`
-- 用户端版本更新同步文件：`public/help/release-notes.md`
+</details>
 
-更新版本说明时，优先修改 `docs/CHANGELOG.md`，然后执行：
+---
 
-```bash
-npm run changelog:sync
-```
+[绿洲慧写主页](https://github.com/Tina-patentpro) · [发明人练习](https://github.com/Tina-patentpro/oasis-patent-skills/blob/main/docs/inventor-handoff.md) · [反馈问题](https://github.com/Tina-patentpro/oasis-frontend/issues) · [许可](LICENSE) · [NOTICE](NOTICE)
 
-## 环境变量
-
-复制 `.env.example` 为 `.env.development` 并填入配置：
-
-```bash
-cp .env.example .env.development
-```
-
-关键变量：
-
-- `VITE_API_BASE_URL` — API 地址
-- `VITE_CLIENT_APP` — 客户端标识（workarea）
-- `VITE_ENABLE_MOCK` — 是否启用 Mock 数据
+公开反馈请只用虚构材料。不要上传未公开发明、客户文件、凭据或含个人信息的日志。
