@@ -2,10 +2,10 @@
 
 ## 1. Scope and communication
 
-- Applies only to `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端`.
+- Applies only to the root of this frontend repository (`.`).
 - Default to Chinese, conclusion first, executable steps, and plain-language explanations for unavoidable technical terms.
 - Start from current Git status/diff, package.json, routes, state/API flow, shared components/tokens, tests, and the actual browser surface.
-- Before user-visible work, read `D:\OneDrive\4、董娣相关\Codex\docs\codex-effectiveness\agents-governance\frontend-agents-quality-standard.md`.
+- Before user-visible work, read the maintainer’s `frontend-agents-quality-standard.md`. Request the current copy from the maintainer if it is unavailable in your checkout.
 
 ## 2. Planning and implementation
 
@@ -26,8 +26,8 @@
 
 ## 4. Changelog and release
 
-- User-facing changelog: `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\docs\CHANGELOG.md`.
-- Synced release notes: `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\public\help\release-notes.md`.
+- User-facing changelog: `docs/CHANGELOG.md`.
+- Synced release notes: `public/help/release-notes.md`.
 - Edit the changelog first, then run `npm run changelog:sync`. `npm run changelog:notify` has an external side effect and requires explicit authorization.
 - High-risk releases need containment/rollback evidence or the repository equivalent; preserve Sentry, web-vitals, analytics, correlation IDs, and actionable privacy-safe errors.
 
@@ -40,7 +40,7 @@
 - Record command, URL, dev/preview, browser, viewport, exit code, screenshots, trace/failure screenshot, console errors, failed requests, account/data mode, and external side effects.
 - Cover reachable normal, loading, empty, error, disabled, success, retry, narrow screen, keyboard/focus, overlay/scroll, and form validation/pending/server-error/cancel/reset states.
 - If Playwright and Computer Use Chrome disagree, do not PASS until the environment difference is explained and resolved or explicitly classified.
-- Evidence directory: `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\output\browser-evidence\YYYY-MM-DD-任务名\`.
+- Evidence directory: `output/browser-evidence/YYYY-MM-DD-任务名/`.
 
 ## 6. Quality gates
 

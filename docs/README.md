@@ -1,6 +1,6 @@
 # 📚 项目文档索引
 
-欢迎查阅绿洲慧写前端项目文档。本文档中心提供架构、API、质量基线、用户指南和阶段报告。
+从这里查找前端架构、接口、使用指南和阶段报告。原索引中未随当前分支提供的文件列在[工作报告](#-工作报告)一节。
 
 ## 🌟 核心文档（根目录）
 
@@ -9,9 +9,7 @@
 - **[架构文档](./ARCHITECTURE.md)** - 项目整体架构设计
 - **[变更日志](./CHANGELOG.md)** - 版本更新历史
 - **[贡献指南](./CONTRIBUTING.md)** - 开发贡献流程
-- **[前端健康度基线](./reports/frontend-health-baseline.md)** - 当前质量基线、风险和后续改进标准
 - **[质量打磨计划](./plans/2026-06-05-frontend-improvement-plan.md)** - 当前多阶段修复计划
-- **[工作区 UI 人工 QA 清单](./reports/workspace-ui-manual-qa-checklist.md)** - 工作区体验检查步骤与标准
 - **[网站设计目标](./网站设计目标说明.md)** - 网站设计目标说明（中文）
 - **[API卡片 P0](./API-CARDS-ENHANCED-P0.md)** - P0阶段API接口定义（重要）
 - **[API卡片 P1](./API-CARDS-ENHANCED-P1.md)** - P1阶段API接口定义（重要）
@@ -57,39 +55,39 @@
 - **[性能优化完整总结](./frontend-performance/PERFORMANCE-OPTIMIZATION-COMPLETE-SUMMARY.md)** - 完整优化总结
 - **[进一步性能优化报告](./frontend-performance/FURTHER-PERFORMANCE-OPTIMIZATION-REPORT.md)** - 深度优化实施报告
 
-## 📊 [工作报告](./reports/)
+## 📊 工作报告
 
-项目阶段性工作报告汇总：
+[查看前端工作报告](./frontend-reports/) · [查看变更日志](./CHANGELOG.md) · [查看质量打磨计划](./plans/2026-06-05-frontend-improvement-plan.md)
 
-后台工程相关的项目阶段性工作报告：
+**原索引中的缺件**　当前公开分支没有 `docs/reports/`。其中的 `frontend-health-baseline.md`（健康度基线）、`workspace-ui-manual-qa-checklist.md`（工作区人工检查清单）和下列文件只保留名称，便于核对历史记录。
 
 ### 代码质量和审查
 
-- **[代码改进总结](./reports/CODE-IMPROVEMENT-SUMMARY-2025-10-21.md)** - 代码优化和改进总结
-- **[代码审查报告](./reports/CODE-REVIEW-REPORT-2025-10-21.md)** - 完整代码审查分析
-- **[阶段2优化报告](./reports/PHASE2-OPTIMIZATION-REPORT-2025-10-21.md)** - 优化工作成果报告
-- **[发布就绪报告](./reports/RELEASE-READINESS-REPORT.md)** - 发布前完整检查
+- 代码改进总结　`CODE-IMPROVEMENT-SUMMARY-2025-10-21.md`
+- 代码审查报告　`CODE-REVIEW-REPORT-2025-10-21.md`
+- 阶段2优化报告　`PHASE2-OPTIMIZATION-REPORT-2025-10-21.md`
+- 发布就绪报告　`RELEASE-READINESS-REPORT.md`
 
 ### 依赖管理（2025-12-31）
 
-- **[代码行数统计报告](./reports/代码行数统计报告.md)** - 项目代码行数统计分析
-- **[可安全升级的依赖清单](./reports/可安全升级的依赖清单.md)** - 可安全升级的依赖包列表
-- **[前端尚存的问题](./reports/前端尚存的问题.md)** - 前端开发待解决问题
-- **[依赖版本检查报告](./reports/依赖版本检查报告.md)** - 依赖版本完整检查报告
-- **[依赖更新冲突分析](./reports/依赖更新冲突分析.md)** - 依赖更新过程中的冲突分析
+- 代码行数统计报告　`代码行数统计报告.md`
+- 可安全升级的依赖清单　`可安全升级的依赖清单.md`
+- 前端尚存的问题　`前端尚存的问题.md`
+- 依赖版本检查报告　`依赖版本检查报告.md`
+- 依赖更新冲突分析　`依赖更新冲突分析.md`
 
 ### API质量审计
 
-- **[API质量最终报告](./reports/api_quality_final_report.txt)** - API质量全面审计结果
-- **[API Lint报告](./reports/api-lint-report.txt)** - API规范检查结果
-- **[API Lint报告（当前）](./reports/api-lint-report-current.txt)** - 最新API规范检查结果
-- **[API质量改进阶段完成报告](./reports/API质量改进阶段完成报告.md)** - API质量改进工作总结
+- API质量最终报告　`api_quality_final_report.txt`
+- API Lint报告　`api-lint-report.txt`
+- API Lint报告（原索引标为当前）　`api-lint-report-current.txt`
+- API质量改进阶段完成报告　`API质量改进阶段完成报告.md`
 
 ### 安全审计
 
-- **[CVE-2025-55182检查报告](./reports/CVE-2025-55182检查报告.md)** - 安全漏洞检查报告
-- **[React安全漏洞检查](./reports/React安全漏洞检查.md)** - React依赖安全审计
-- **[审计报告](./reports/audit-report.json)** - JSON格式的完整审计报告
+- CVE-2025-55182检查报告　`CVE-2025-55182检查报告.md`
+- React安全漏洞检查　`React安全漏洞检查.md`
+- 审计报告　`audit-report.json`
 
 ## 🚀 [使用指南](./guides/)
 
@@ -196,9 +194,9 @@
 - Lint 和类型检查基线
 - 依赖关系记录
 
-## 📸 [文档资源](./images/)
+## 📸 文档资源
 
-文档中使用的图片和截图资源。
+当前公开分支没有原索引中的 `docs/images/`。页面布局请先看[网站设计目标](./网站设计目标说明.md)。
 
 ## 🔍 [可观测性](./observability/)
 
@@ -216,7 +214,7 @@
 
 1. 查看 [架构文档](./ARCHITECTURE.md) 了解项目架构
 2. 阅读 [贡献指南](./CONTRIBUTING.md) 了解开发流程
-3. 查看 [前端功能映射](./FRONTEND-FUNCTIONALITY-MAPPING.md) 了解功能全景
+3. 查看 [前端功能映射](./frontend-reports/FRONTEND-FUNCTIONALITY-MAPPING.md) 了解功能全景
 4. 参考 [技术文档](./technical/) 了解具体实现细节
 
 ### 🔗 集成与部署
@@ -227,12 +225,10 @@
 
 ### 📊 工作状态查看
 
-1. 查看 [前端健康度基线](./reports/frontend-health-baseline.md) 了解当前质量状态
-2. 查看 [质量打磨计划](./plans/2026-06-05-frontend-improvement-plan.md) 了解后续修复阶段
-3. 查看 [工作区 UI 人工 QA 清单](./reports/workspace-ui-manual-qa-checklist.md) 执行体验检查
-4. 查看 [工作报告](./reports/) 了解项目进展
-5. 参考 [性能报告](./perf/) 了解优化成果
-6. 查看 [变更日志](./CHANGELOG.md) 了解版本更新
+1. 查看[质量打磨计划](./plans/2026-06-05-frontend-improvement-plan.md)了解后续修复阶段。
+2. 查看[前端工作报告](./frontend-reports/)中的阶段记录。
+3. 参考[性能报告](./perf/)了解优化成果。
+4. 查看[变更日志](./CHANGELOG.md)了解版本更新。
 
 ## 🔌 [API 文档](./api/)
 
@@ -252,7 +248,7 @@
 | ------------------------- | ---------------- | -------- | ------------ |
 | **根目录**                | 核心项目文档     | 按需     | 全体开发人员 |
 | **api/**                  | API接口文档      | 持续     | 后台工程师   |
-| **reports/**              | 工作阶段报告     | 每阶段   | 项目经理     |
+| **reports/**（未随本分支提供） | 历史工作报告 | — | 项目经理 |
 | **guides/**               | 集成使用指南     | 按需     | 集成开发人员 |
 | **features/**             | 功能特性说明     | 新功能时 | 产品团队     |
 | **technical/**            | 技术实现文档     | 按需     | 技术团队     |
@@ -300,6 +296,6 @@
 
 ---
 
-- **最后更新：** 2026-06-05
-- **维护者：** Codex 开发团队
+- **原索引更新日期**　2026-06-05
+- **原文署名**　Codex 开发团队
 - **文档组织版本：** 2.1 - 增加质量基线和质量打磨计划入口

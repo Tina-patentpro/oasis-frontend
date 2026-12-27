@@ -11,9 +11,9 @@
 3. [🔹 35. DELETE /api/conversations/{id} - 删除会话](#-35-delete-apiconversationsid---删除会话) - 删除指定的对话会话及其所有消息记录
 4. [🔹 36. POST /api/conversations/{id}/share - 分享会话](#-36-post-apiconversationsidshare---分享会话) - 生成会话的分享链接，支持设置访问密码和有效期
 5. [🔹 37. GET /api/conversations/shared/{shareId} - 访问分享的会话](#-37-get-apiconversationssharedshareid---访问分享的会话) - 通过分享链接访问他人分享的会话内容
-6. [PATCH /api/conversations/{conversationId} - 更新会话](#) - 更新会话标题、标签等元数据
-7. [POST /api/conversations/{conversationId}/export - 导出会话](#) - 导出会话为文件（JSON、PDF等格式）
-8. [POST /api/sessions/batch-export - 批量导出会话](#) - 批量导出多个会话
+6. [P1 卡片 21](./API-CARDS-ENHANCED-P1.md#-21-patch-apiconversationsconversationid---更新会话)　`PATCH /api/conversations/{conversationId}`。更新会话标题、标签等元数据
+7. [P1 卡片 22](./API-CARDS-ENHANCED-P1.md#-22-post-apiconversationsconversationidexport---导出会话)　`POST /api/conversations/{conversationId}/export`。导出会话为文件（JSON、PDF等格式）
+8. [P1 卡片 23](./API-CARDS-ENHANCED-P1.md#-23-post-apisessionsbatch-export---批量导出会话)　`POST /api/sessions/batch-export`。批量导出多个会话
 9. [GET /api/conversations/{id}/messages](#-34-get-apiconversationsidmessages---获取会话消息列表) - 同API #34
 
 ### 文件管理（5个API）
@@ -33,14 +33,14 @@
 
 1. [🔹 41. GET /api/notifications - 获取通知列表](#-41-get-apinotifications---获取通知列表) - 分页查询用户的通知列表，支持按类型、已读状态筛选
 2. [🔹 42. PATCH /api/notifications/{id}/read - 标记单个通知已读](#-42-patch-apinotificationsidread---标记单个通知已读) - 标记单个通知为已读状态
-3. [PATCH /api/notifications/read-all - 批量标记已读](#) - 批量标记所有通知为已读状态
+3. [P1 卡片 28](./API-CARDS-ENHANCED-P1.md#-28-patch-apinotificationsread-all---批量标记已读)　`PATCH /api/notifications/read-all`。批量标记所有通知为已读状态
 
 ### 统计与分析（4个API）
 
 1. [🔹 43. GET /api/user/usage - 获取使用统计](#-43-get-apiuserusage---获取使用统计) - 获取用户的使用统计数据，包括工作流执行次数、对话次数、点数消耗等
 2. [🔹 44. GET /api/user/billing-history - 获取账单历史](#-44-get-apiuserbilling-history---获取账单历史) - 查询用户的充值和消费账单历史记录
-3. [GET /api/analytics/workflows](#) - 工作流使用分析
-4. [GET /api/analytics/conversations](#) - 对话使用分析
+3. `GET /api/analytics/workflows`（本页只列接口，暂无详情） - 工作流使用分析
+4. `GET /api/analytics/conversations`（本页只列接口，暂无详情） - 对话使用分析
 
 ### 设置与偏好（2个API）
 
@@ -1076,9 +1076,9 @@
 
 ### 快速查找方式
 
-1. **按功能模块查找** - 使用[功能模块分类索引](#-按功能模块分类索引)
-2. **按优先级查找** - 使用[优先级分类索引](#-按优先级分类索引)
-3. **按UI组件查找** - 使用[UI组件-API快速查找表](#-快速查找表)
+1. **按功能模块查找** - 使用[功能模块分类索引](#-按功能模块分类)
+2. **按优先级查找** - 在[文档索引](./README.md)中选择 P0、P1 或 P2。
+3. **按界面查找** - 对照[前端功能映射](./frontend-reports/FRONTEND-FUNCTIONALITY-MAPPING.md)中的模块与接口。
 4. **按API编号查找** - 直接跳转到对应的API卡片
 
 ### 文档维护说明
@@ -1090,11 +1090,11 @@
 
 ### 相关文档链接
 
-- **[原始API卡片](./API-CARDS.md)** - 基础API接口卡片（83个）
-- **[设计目标说明](../网站设计目标说明.md)** - 完整的功能需求与技术规范
-- **[OpenAPI规范](./workflows.yaml)** - 工作流接口的OpenAPI 3.1定义
-- **[项目管理接口](./projects.yaml)** - 项目相关接口规范
-- **[会话接口](./conversations.yaml)** - 会话历史接口规范
+- **[原始API卡片（归档）](./archives/API-CARDS.md)** - 历史接口卡片，当前定义请对照接口规范
+- **[设计目标说明](./网站设计目标说明.md)** - 完整的功能需求与技术规范
+- **[OpenAPI规范（草案）](./api/workflows.yaml)** - 工作流接口的OpenAPI 3.1定义
+- **[项目管理接口（草案）](./api/projects.yaml)** - 项目相关接口规范
+- **[会话接口（草案）](./api/conversations.yaml)** - 会话历史接口规范
 
 ---
 

@@ -1,15 +1,15 @@
 # 🤝 贡献指南
 
-感谢您对 Codex 项目的关注！我们欢迎任何形式的贡献。
+欢迎为[绿洲慧写在线工作台前端](../README.md)反馈问题或提交改动。先看[仓库贡献要求](../CONTRIBUTING.md)，公开举例时请用虚构材料。
 
 ## 📋 目录
 
-- [行为准则](#行为准则)
-- [如何贡献](#如何贡献)
-- [开发流程](#开发流程)
-- [代码规范](#代码规范)
-- [提交规范](#提交规范)
-- [测试要求](#测试要求)
+- [行为准则](#-行为准则)
+- [如何贡献](#-如何贡献)
+- [开发流程](#-开发流程)
+- [代码规范](#-代码规范)
+- [提交规范](#-提交规范)
+- [测试要求](#-测试要求)
 
 ## 🌟 行为准则
 
@@ -26,12 +26,12 @@
 
 如果您发现了 bug，请：
 
-1. 检查 [Issues](https://github.com/yourproject/codex/issues) 确认问题未被报告
+1. 检查 [Issues](https://github.com/Tina-patentpro/oasis-frontend/issues) 确认问题未被报告
 2. 创建新 Issue 并包含：
    - 清晰的标题和描述
    - 复现步骤
    - 预期行为和实际行为
-   - 屏幕截图（如适用）
+   - 已移除个人信息和未公开材料的截图（如适用）
    - 环境信息（浏览器、操作系统等）
 
 ### 建议新功能
@@ -50,24 +50,25 @@
 
 ## 💻 开发流程
 
+准备好 Node.js 和 npm。以下命令获取公开源码。提交改动时请在自己的副本中新建工作分支。
+
 ### 环境设置
 
 ```bash
 # 克隆仓库
-git clone https://github.com/yourproject/codex.git
-cd codex
+git clone https://github.com/Tina-patentpro/oasis-frontend.git
+cd oasis-frontend
 
-# 安装依赖
-npm install
-
-# 启动开发服务器
-npm run dev
+# 安装锁定的依赖
+npm ci
 ```
+
+按[本地启动说明](../README.md#在本地启动)准备配置并启动开发服务器。只连接获准的开发环境。
 
 ### 分支策略
 
-- `main` - 生产分支，始终保持稳定
-- `develop` - 开发分支，用于集成新功能
+当前默认分支为 `main`。发起合并请求前请核对目标分支，线上版本以实际部署为准。以下是工作分支的命名示例。
+
 - `feature/*` - 功能分支
 - `bugfix/*` - Bug 修复分支
 - `hotfix/*` - 紧急修复分支
@@ -230,8 +231,7 @@ npm run test:watch
 ## 🆘 需要帮助？
 
 - 查看 [文档](./README.md)
-- 在 Issues 中提问
-- 加入我们的社区讨论
+- 在[前端仓库 Issues](https://github.com/Tina-patentpro/oasis-frontend/issues) 搜索已有问题或提供可公开的复现步骤。
 
 ## 📄 许可
 
