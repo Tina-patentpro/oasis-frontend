@@ -57,7 +57,7 @@
 
 ## 📊 工作报告
 
-[查看前端工作报告](./frontend-reports/) · [查看变更日志](./CHANGELOG.md) · [查看质量打磨计划](./plans/2026-06-05-frontend-improvement-plan.md)
+[查看前端工作报告](./frontend-reports/) · [查看变更日志](./CHANGELOG.md)
 
 **原索引中的缺件**　当前公开分支没有 `docs/reports/`。其中的 `frontend-health-baseline.md`（健康度基线）、`workspace-ui-manual-qa-checklist.md`（工作区人工检查清单）和下列文件只保留名称，便于核对历史记录。
 
