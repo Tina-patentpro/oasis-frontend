@@ -28,7 +28,7 @@
 - 不新增 `intent_meta`。
 - 不支持自动发送 `send` / `confirm_send`。
 - 不允许模型输出真实 HTML 按钮。
-- 不直接修改 `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\dist`。
+- 不直接修改 `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\dist`。
 - 不修改 Chatflow YAML。本计划只覆盖前端，工作流输出格式由另一个计划处理。
 
 ---
@@ -37,25 +37,25 @@
 
 ### Create
 
-- `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\oasis-actions.ts`
+- `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\oasis-actions.ts`
   - 负责类型定义、JSON 解析、字段白名单校验、按钮数量限制、query 长度限制。
-- `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\OasisActionsBlock.tsx`
+- `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\OasisActionsBlock.tsx`
   - 负责把合法动作卡片渲染为 React UI。
-- `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\oasis-actions.test.ts`
+- `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\oasis-actions.test.ts`
   - 测试解析与校验。
-- `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\OasisActionsBlock.test.tsx`
+- `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\OasisActionsBlock.test.tsx`
   - 测试按钮渲染、填入、确认。
 
 ### Modify
 
-- `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\index.tsx`
+- `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\index.tsx`
   - 增加 `onOasisActionFill?: (query: string) => void` 属性。
   - 代码块语言为 `oasis-actions` 时渲染 `OasisActionsBlock`。
-- `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ChatPanel.tsx`
+- `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ChatPanel.tsx`
   - 将 `onOasisActionFill` 从消息渲染传到 `ContentRenderer`。
   - 实现按钮填入输入框后的通知与滚动/聚焦。
 - 视实际测试失败情况，可能需要小幅更新：
-  - `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ChatPanel.test.tsx`
+  - `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ChatPanel.test.tsx`
 
 ---
 
@@ -133,12 +133,12 @@ Security limits:
 
 **Files:**
 
-- Create: `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\oasis-actions.ts`
-- Test: `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\oasis-actions.test.ts`
+- Create: `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\oasis-actions.ts`
+- Test: `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\oasis-actions.test.ts`
 
 - [ ] **Step 1: Write parser tests first**
 
-Create `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\oasis-actions.test.ts`:
+Create `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\oasis-actions.test.ts`:
 
 ```ts
 import { parseOasisActionsPayload } from './oasis-actions'
@@ -287,7 +287,7 @@ FAIL ... Cannot find module './oasis-actions'
 
 - [ ] **Step 3: Implement parser**
 
-Create `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\oasis-actions.ts`:
+Create `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\oasis-actions.ts`:
 
 ```ts
 export type OasisActionType = 'fill' | 'confirm_fill'
@@ -449,12 +449,12 @@ PASS src/components/ContentRenderer/oasis-actions.test.ts
 
 **Files:**
 
-- Create: `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\OasisActionsBlock.tsx`
-- Test: `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\OasisActionsBlock.test.tsx`
+- Create: `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\OasisActionsBlock.tsx`
+- Test: `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\OasisActionsBlock.test.tsx`
 
 - [ ] **Step 1: Write component tests first**
 
-Create `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\OasisActionsBlock.test.tsx`:
+Create `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\OasisActionsBlock.test.tsx`:
 
 ```tsx
 import { render, screen } from '@testing-library/react'
@@ -576,7 +576,7 @@ FAIL ... Cannot find module './OasisActionsBlock'
 
 - [ ] **Step 3: Implement UI component**
 
-Create `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\OasisActionsBlock.tsx`:
+Create `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\OasisActionsBlock.tsx`:
 
 ```tsx
 import type { FC } from 'react'
@@ -664,8 +664,8 @@ PASS src/components/ContentRenderer/OasisActionsBlock.test.tsx
 
 **Files:**
 
-- Modify: `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\index.tsx`
-- Test: create or update `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\index.test.tsx`
+- Modify: `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\index.tsx`
+- Test: create or update `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\index.test.tsx`
 
 - [ ] **Step 1: Write integration test**
 
@@ -738,7 +738,7 @@ FAIL ... onOasisActionFill does not exist or button is not rendered
 
 - [ ] **Step 3: Modify ContentRenderer props**
 
-In `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\index.tsx`, change:
+In `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\index.tsx`, change:
 
 ```ts
 interface ContentRendererProps {
@@ -818,8 +818,8 @@ PASS
 
 **Files:**
 
-- Modify: `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ChatPanel.tsx`
-- Test: update `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ChatPanel.test.tsx`
+- Modify: `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ChatPanel.tsx`
+- Test: update `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ChatPanel.test.tsx`
 
 - [ ] **Step 1: Write ChatPanel behavior test**
 
@@ -890,7 +890,7 @@ FAIL ... button not found or textarea not updated
 
 - [ ] **Step 3: Add handler in ChatPanel**
 
-In `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ChatPanel.tsx`, inside `ChatPanelContent`, add:
+In `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ChatPanel.tsx`, inside `ChatPanelContent`, add:
 
 ```ts
     const handleOasisActionFill = useCallback(
@@ -953,8 +953,8 @@ PASS
 **Files:**
 
 - Modify only if needed:
-  - `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\OasisActionsBlock.tsx`
-  - `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\styles.css`
+  - `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\OasisActionsBlock.tsx`
+  - `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\styles.css`
 
 - [ ] **Step 1: Check desktop visual behavior**
 
@@ -992,7 +992,7 @@ Manual check:
 
 Prefer Tailwind utility classes already in `OasisActionsBlock.tsx`. Only add CSS if layout breaks in Markdown body. If needed, add to:
 
-`D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\styles.css`
+`%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\styles.css`
 
 ```css
 .markdown-body .oasis-actions-block button {
@@ -1090,11 +1090,11 @@ If `dist` is tracked and build modifies hashed assets, include those build outpu
 **Files:**
 
 - Create optional documentation:
-  - `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\docs\features\oasis-actions.md`
+  - `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\docs\features\oasis-actions.md`
 
 - [ ] **Step 1: Document the protocol for workflow authors**
 
-Create `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\docs\features\oasis-actions.md`:
+Create `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\docs\features\oasis-actions.md`:
 
 ````markdown
 # Oasis Actions 动作卡片协议
@@ -1201,7 +1201,7 @@ Open the file and confirm:
 
 Run from:
 
-`D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端`
+`%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端`
 
 ```cmd
 npm test -- oasis-actions.test.ts

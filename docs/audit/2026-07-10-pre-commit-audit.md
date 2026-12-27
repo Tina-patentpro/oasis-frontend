@@ -74,7 +74,7 @@
 
 浏览器证据：
 
-`D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\output\browser-evidence\2026-07-10-full-audit\summary.md`
+`%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\output\browser-evidence\2026-07-10-full-audit\summary.md`
 
 ### 提交前门禁
 

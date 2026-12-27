@@ -14,7 +14,7 @@
 
 **Files:**
 
-- Modify: `D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/components/auth/LoginForm.tsx`
+- Modify: `%OASIS_SYNC_ROOT%/绿洲慧写3.0/绿洲前端/src/components/auth/LoginForm.tsx`
 
 **Step 1: 添加政策提示文案**
 
@@ -35,7 +35,7 @@
 
 **Files:**
 
-- Create: `D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/components/auth/LoginForm.test.tsx`
+- Create: `%OASIS_SYNC_ROOT%/绿洲慧写3.0/绿洲前端/src/components/auth/LoginForm.test.tsx`
 
 **Step 1: 编写渲染测试**
 

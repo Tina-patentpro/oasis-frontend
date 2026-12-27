@@ -44,7 +44,7 @@
 - API：`api:validate:ci`、`api:drift:strict`、`api:docs:check` 通过。
 - 安全与依赖：全量 secrets scan 无泄漏，生产依赖 0 漏洞，`deps:check` 通过。
 - 浏览器：生产预览 Chromium 7/7 通过；包含独立推荐页生成邀请码与真实会话 ZIP 下载。
-- 证据目录：`D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\output\browser-evidence\2026-07-11-quality-round2\`。
+- 证据目录：`%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\output\browser-evidence\2026-07-11-quality-round2\`。
 
 ## 修复后再审计
 

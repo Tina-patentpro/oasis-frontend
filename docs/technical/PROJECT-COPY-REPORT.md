@@ -12,13 +12,13 @@
 
 ### 源目录
 
-- **前端项目**: `C:\Users\TinaD\Desktop\codex`
-- **后端项目**: `C:\Users\TinaD\Desktop\AdminS`
+- **前端项目**: `%USERPROFILE%\Desktop\codex`
+- **后端项目**: `%USERPROFILE%\Desktop\AdminS`
 
 ### 目标目录
 
-- **前端项目目标**: `C:\Users\TinaD\Desktop\OIW网站\workarea`
-- **后端项目目标**: `C:\Users\TinaD\Desktop\OIW网站\AdminS`
+- **前端项目目标**: `%USERPROFILE%\Desktop\OIW网站\workarea`
+- **后端项目目标**: `%USERPROFILE%\Desktop\OIW网站\AdminS`
 
 ### 复制统计
 
@@ -46,7 +46,7 @@
 ### OIW网站目录结构
 
 ```
-C:\Users\TinaD\Desktop\OIW网站\
+%USERPROFILE%\Desktop\OIW网站\
 ├── workarea/                # 前端项目（codex）
 │   ├── src/                 # 源代码
 │   ├── docs/                # 文档
@@ -70,7 +70,7 @@ C:\Users\TinaD\Desktop\OIW网站\
 ### 1. 安装依赖
 
 ```bash
-cd "C:\Users\TinaD\Desktop\OIW网站\workarea"
+cd "%USERPROFILE%\Desktop\OIW网站\workarea"
 npm install
 ```
 
@@ -86,7 +86,7 @@ http://localhost:5173
 
 ### 3. 验证后端项目
 
-- 在浏览器中打开 `C:\Users\TinaD\Desktop\OIW网站\AdminS\index.html`
+- 在浏览器中打开 `%USERPROFILE%\Desktop\OIW网站\AdminS\index.html`
 - 或使用Live Server等工具运行
 
 ### 4. 配置检查清单

@@ -6,7 +6,7 @@
 
 ## task understanding（任务理解）
 
-用户要求使用 superpower + subagent 对 `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端` 做全面审计。
+用户要求使用 superpower + subagent 对 `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端` 做全面审计。
 
 本次覆盖 4 个维度：
 
@@ -34,7 +34,7 @@
 
 新增报告：
 
-- `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\docs\audit\2026-07-01-comprehensive-audit-summary.md`
+- `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\docs\audit\2026-07-01-comprehensive-audit-summary.md`
 
 未修改业务代码。
 
@@ -79,32 +79,32 @@
 #### R1-1 access token 仍持久化在 localStorage，且有效期 30 天
 
 - 证据：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\api\core\token-storage.ts:4`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\api\core\token-storage.ts:96-102`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\api\core\token-storage.ts:200-218`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\api\core\token-storage.ts:4`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\api\core\token-storage.ts:96-102`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\api\core\token-storage.ts:200-218`
 - 影响：如果未来出现 XSS（跨站脚本，恶意脚本在页面内执行），token 可被脚本读取，30 天有效期会放大风险。
 - 建议：单独立项改为 HttpOnly Cookie（浏览器脚本不可读取的安全 Cookie），需要后端配合；短期至少缩短 TTL（有效期）并加强刷新策略。
 
 #### R1-2 会话删除仍有过宽回退：失败后回退旧 GET 删除
 
 - 证据：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\api\services\session.service.ts:302-315`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\api\services\session.service.ts:302-315`
 - 影响：如果 `DELETE /projects/{id}` 返回 401、403、500 或超时，也可能回退旧 GET 删除路径，掩盖真实错误或重复触发删除。
 - 建议：只对 404/405/未实现类错误回退；鉴权失败、服务器错误、超时应直接暴露给用户。
 
 #### R1-3 快速创建项目失败时，弹窗可能关闭且输入丢失
 
 - 证据：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\QuickCreateProjectDialog.tsx:71-80`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\modules\workspace\hooks\useWorkspaceLayout.ts:219-242`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\QuickCreateProjectDialog.tsx:71-80`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\modules\workspace\hooks\useWorkspaceLayout.ts:219-242`
 - 影响：接口失败时用户可能只看到 toast（短提示），表单关闭后输入丢失，不方便原地重试。
 - 建议：父层失败时把错误传回弹窗，让弹窗保留输入并显示 `submitError`。
 
 #### R1-4 ProjectCard 整卡点击区域键盘不可达
 
 - 证据：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\workspace\left-sidebar\management\ProjectCard.tsx:167-170`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\workspace\left-sidebar\management\ProjectCard.tsx:204-217`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\workspace\left-sidebar\management\ProjectCard.tsx:167-170`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\workspace\left-sidebar\management\ProjectCard.tsx:204-217`
 - 影响：鼠标用户可点整卡，键盘用户只能进入内部按钮，体验不一致。
 - 建议：去掉外层整卡点击，或补 `role="button"`、`tabIndex={0}`、Enter/Space 键触发。
 
@@ -113,58 +113,58 @@
 #### R2-1 上传大小与类型策略不统一，且聊天上传允许 SVG/HTML/XML
 
 - 证据：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\constants\chatUpload.ts:1-2`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\chat\hooks\useChatFileUpload.ts:7-28`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\modules\workspace\hooks\content-sections\generation-upload-validation.ts:38`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\docs\api\SECURITY-POLICIES.md:99-110`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\docs\api\files.yaml:104-106`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\constants\chatUpload.ts:1-2`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\chat\hooks\useChatFileUpload.ts:7-28`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\modules\workspace\hooks\content-sections\generation-upload-validation.ts:38`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\docs\api\SECURITY-POLICIES.md:99-110`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\docs\api\files.yaml:104-106`
 - 影响：当前存在 10MB、20MB、100MB 多套口径；如果后端或对象存储把 SVG/HTML/XML 按同源可执行方式返回，存在存储型 XSS 风险。
 - 建议：统一上传大小和类型策略；服务端必须兜底；对 SVG/HTML/XML 下载响应设置安全响应头，避免浏览器直接执行。
 
 #### R2-2 多处旧接口仍用 GET 执行状态变更
 
 - 证据：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\api\services\notification.service.ts:217-239`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\api\services\history.service.ts:188`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\api\services\history.service.ts:253`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\api\services\history.service.ts:262`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\api\services\project.service.ts:492-499`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\api\services\notification.service.ts:217-239`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\api\services\history.service.ts:188`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\api\services\history.service.ts:253`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\api\services\history.service.ts:262`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\api\services\project.service.ts:492-499`
 - 影响：Bearer token（登录凭证）降低传统 CSRF（跨站请求伪造）风险，但 GET 写操作仍可能被预取、缓存、误触发。
 - 建议：逐步迁移到 POST/DELETE/PATCH；保留 legacy（旧兼容）接口时，在契约和代码里明确迁移状态。
 
 #### R2-3 Sentry 脱敏仍有 tags/contexts/request.body 盲区
 
 - 证据：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\monitoring\sentry-scrubbing.ts:50-80`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\monitoring\index.ts:81-88`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\monitoring\index.ts:125-135`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\monitoring\sentry-scrubbing.ts:50-80`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\monitoring\index.ts:81-88`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\monitoring\index.ts:125-135`
 - 当前已修复：Replay（录屏/回放）隐私配置已到位。
 - 建议：把 `tags`、`contexts`、`request.body` 也纳入同一套脱敏逻辑。
 
 #### R2-4 API 漂移检查仍有扫描盲区
 
 - 证据：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\scripts\api\check-endpoint-drift.mjs:13-19`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\api\services\project-service-requests.ts:5-8`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\api\services\project-service-requests.ts:51-85`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\scripts\api\check-endpoint-drift.mjs:13-19`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\api\services\project-service-requests.ts:5-8`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\api\services\project-service-requests.ts:51-85`
 - 影响：`api:drift` 当前通过，但脚本排除 `*-requests.ts`，而这类文件中仍有真实 `apiClient` 调用。
 - 建议：不要无条件排除含真实 API 调用的 helper 文件；为常量拼接端点补静态识别或明确白名单。
 
 #### R2-5 `ApiDetail` 仍包含 `api_key` / `credentials` 类型字段
 
 - 证据：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\types\api\ai-categories.ts:56-63`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\API接口文档-用户端.md:103-110`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\API接口文档-用户端.md:124-127`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\types\api\ai-categories.ts:56-63`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\API接口文档-用户端.md:103-110`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\API接口文档-用户端.md:124-127`
 - 影响：与“前端不接收、不透传第三方密钥”的业务约束冲突。
 - 建议：从前端类型移除，或改成明确禁止字段；如后端仍返回，应后端修正。
 
 #### R2-6 CSP 响应头落地未被本地证明
 
 - 证据：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\config\security.ts:67-83`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\config\security.ts:90-99`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\vite.config.ts:49-58`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\config\security.ts:67-83`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\config\security.ts:90-99`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\vite.config.ts:49-58`
 - 当前修复：本地代码已不再使用 `https:` 全通配。
 - 剩余风险：构建主要注入 meta CSP（页面里的安全策略标签），meta 中 `frame-ancestors` 不生效；生产是否有完整 HTTP 响应头需要 live 检查。
 - 建议：用生产响应头作为最终安全边界，单独做 `curl.exe -I -L https://oasisintwrite.com/` 线上检查。
@@ -176,56 +176,56 @@
 - 当前结果：`diagram-parser-vendor-xNeKdyA8.js 596.60 KiB`
 - 阈值：`600 KiB`
 - 证据：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\scripts\build\check-bundle-size.mjs:7-12`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\scripts\build\check-bundle-size.mjs:137-145`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\vite.config.ts:120-199`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\scripts\build\check-bundle-size.mjs:7-12`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\scripts\build\check-bundle-size.mjs:137-145`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\vite.config.ts:120-199`
 - 结论：体积门禁通过，但余量约 3.40 KiB，Mermaid 相关依赖升级容易触发失败。
 
 #### R3-2 framer-motion 仍进入首屏 `ui-vendor`
 
 - 证据：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\app\providers\NotificationProvider.tsx:1`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\NotificationCenter.tsx:1`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\ui\feedback\AccessibleDialog.tsx:1`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\workspace\navigation\AsyncTaskMenu.tsx:12`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\app\providers\NotificationProvider.tsx:1`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\NotificationCenter.tsx:1`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\ui\feedback\AccessibleDialog.tsx:1`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\workspace\navigation\AsyncTaskMenu.tsx:12`
 - 当前 `ui-vendor`：约 115.25 KiB raw。
 - 建议：单独评估 `LazyMotion`（按需动画加载）迁移。
 
 #### R3-3 工作区仍偏桌面，小屏体验未完整闭环
 
 - 证据：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\modules\workspace\components\WorkspaceMainLayout.tsx:82-91`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\workspace\left-sidebar\LeftSidebar.tsx:444`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\config\chatPanelWidth.ts:3-4`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\modules\workspace\components\WorkspaceMainLayout.tsx:82-91`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\workspace\left-sidebar\LeftSidebar.tsx:444`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\config\chatPanelWidth.ts:3-4`
 - 现状：已有部分自适应逻辑，但没有真正移动端抽屉、底部导航或完整小屏路径。
 - 建议：如果产品需要移动端，单独立项；如果 PC-only，可保留为低优先级。
 
 #### R3-4 懒加载弹窗与右侧聊天面板 fallback 为空
 
 - 证据：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\modules\workspace\WorkspaceApp.tsx:160`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\modules\workspace\components\WorkspaceRightPanel.tsx:102-103`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\modules\workspace\WorkspaceApp.tsx:160`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\modules\workspace\components\WorkspaceRightPanel.tsx:102-103`
 - 影响：慢网下用户可能感觉“点了没反应”。
 - 建议：增加轻量 loading 文案或 spinner（加载指示）。
 
 ### R4：治理和低优先级改进
 
 - 左侧项目 / 会话列表仍未虚拟化：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\workspace\left-sidebar\management\tabs.tsx:57`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\workspace\left-sidebar\management\ProjectCard.tsx:385`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\workspace\left-sidebar\management\tabs.tsx:57`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\workspace\left-sidebar\management\ProjectCard.tsx:385`
 - `jszip` 仍静态 import：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\utils\user-data-export.ts:1`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\utils\export-utils\executor.ts:1`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\utils\user-data-export.ts:1`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\utils\export-utils\executor.ts:1`
 - 支付弹窗仍有未托管 `setTimeout` 小隐患：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\settings\WeChatPayDialog.tsx:50-63`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\settings\WeChatPayDialog.tsx:110-116`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\settings\WeChatPayDialog.tsx:50-63`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\settings\WeChatPayDialog.tsx:110-116`
 - Mermaid SVG 安全当前防线较完整，但仍可长期改白名单策略：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\MermaidChart.tsx:24-37`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\MermaidChart.tsx:143-148`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\MermaidChart.tsx:24-37`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\ContentRenderer\MermaidChart.tsx:143-148`
 - `response-parser` 自动拆 `data` 后，部分 service 返回类型仍保留包裹体兼容：
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\api\core\response-parser.ts:67-88`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\api\services\notification.service.ts:217-239`
-  - `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\src\components\settings\WeChatPayDialog.tsx:36-38`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\api\core\response-parser.ts:67-88`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\api\services\notification.service.ts:217-239`
+  - `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\src\components\settings\WeChatPayDialog.tsx:36-38`
 
 ## validation run（验证执行）
 

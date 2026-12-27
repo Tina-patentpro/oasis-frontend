@@ -14,14 +14,14 @@
 
 **Files:**
 
-- Create: `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\public\workspace-logo.webp`
-- Create: `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\tmp\convert-logo-to-webp.mjs`
-- Delete: `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\public\workspace-logo.jpg`
-- Delete: `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\public\workspace-logo.png`
+- Create: `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\public\workspace-logo.webp`
+- Create: `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\tmp\convert-logo-to-webp.mjs`
+- Delete: `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\public\workspace-logo.jpg`
+- Delete: `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\public\workspace-logo.png`
 
 **Step 1: Generate the asset with centered contain-fit scaling**
 
-Run: `node tmp/convert-logo-to-webp.mjs "D:\OneDrive\4、董娣相关\2、产品和内容\专利撰写助手Logo.jpg" "D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\public\workspace-logo.webp" 48`
+Run: `node tmp/convert-logo-to-webp.mjs "%OASIS_SYNC_ROOT%\2、产品和内容\专利撰写助手Logo.jpg" "%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\public\workspace-logo.webp" 48`
 
 Expected: script prints the source size, output path, and output byte size.
 
@@ -39,8 +39,8 @@ Expected: only `workspace-logo.webp` remains.
 
 **Files:**
 
-- Modify: `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\workspace\NavigationBar.tsx`
-- Modify: `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\src\components\workspace\NavigationBar.test.tsx`
+- Modify: `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\workspace\NavigationBar.tsx`
+- Modify: `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\src\components\workspace\NavigationBar.test.tsx`
 
 **Step 1: Write the failing test**
 
@@ -66,7 +66,7 @@ Expected: PASS.
 
 **Files:**
 
-- Delete: `D:\OneDrive\4、董娣相关\绿洲慧写3.0\绿洲前端\tmp\convert-logo-to-webp.mjs`
+- Delete: `%OASIS_SYNC_ROOT%\绿洲慧写3.0\绿洲前端\tmp\convert-logo-to-webp.mjs`
 
 **Step 1: Verify type safety**
 

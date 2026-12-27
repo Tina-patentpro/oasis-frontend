@@ -4,7 +4,7 @@
 
 **Goal:** 让用户点击生成后，左栏几乎立刻出现一条“生成中”的会话占位，并在拿到真实会话编号后尽快替换成真实记录；同时把左栏冲刺刷新从 `1000ms` 调整为 `500ms`，缩短“左栏空白等待”的感受时间。
 
-**Architecture:** 保持后端 `Session` 接口不变，把“临时会话”限制在左栏视图层，不污染全局会话数据。生成链路先按 `taskKey` 保存一份提交上下文：`folderId（目标文件夹）`、`title（占位标题）`、`toolType（工具类型）`、`submittedAtMs（提交时间）`，再统一向侧栏发送 `submitted / resolved / completed / failed / timeout` 跟踪提示，避免轮询阶段丢失上下文。`useWorkspaceSidebar` 只用这套提示维护左栏本地占位会话，并在服务端真实会话出现后自动去重和清理；临时会话在真实 `sessionId` 落表前必须完全不可交互。左栏冲刺刷新从 `1000ms` 改为 `500ms`，但本轮不改内容区异步任务状态轮询；内容区目前仍是 [useWorkspaceContentSections.ts](D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/modules/workspace/hooks/useWorkspaceContentSections.ts):158 的 `3000ms`。
+**Architecture:** 保持后端 `Session` 接口不变，把“临时会话”限制在左栏视图层，不污染全局会话数据。生成链路先按 `taskKey` 保存一份提交上下文：`folderId（目标文件夹）`、`title（占位标题）`、`toolType（工具类型）`、`submittedAtMs（提交时间）`，再统一向侧栏发送 `submitted / resolved / completed / failed / timeout` 跟踪提示，避免轮询阶段丢失上下文。`useWorkspaceSidebar` 只用这套提示维护左栏本地占位会话，并在服务端真实会话出现后自动去重和清理；临时会话在真实 `sessionId` 落表前必须完全不可交互。左栏冲刺刷新从 `1000ms` 改为 `500ms`，但本轮不改内容区异步任务状态轮询；内容区目前仍是 [useWorkspaceContentSections.ts](../../src/modules/workspace/hooks/useWorkspaceContentSections.ts):158 的 `3000ms`。
 
 **Tech Stack:** React 19, TypeScript, Zustand, Jest, Testing Library, Vite
 
@@ -12,8 +12,8 @@
 
 ## Scope Note
 
-- 本计划默认“把 1 秒轮询改成 500 毫秒”指的是左栏冲刺刷新，即 [useWorkspaceSidebar.ts](D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/modules/workspace/hooks/useWorkspaceSidebar.ts):138 的 `SPRINT_REFRESH_INTERVAL_MS`。
-- 本计划不包含把内容区异步任务状态轮询 `3000ms` 一并改短；如果后续要继续压缩真实出现时间，再单独评估 [useWorkspaceContentSections.ts](D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/modules/workspace/hooks/useWorkspaceContentSections.ts):158。
+- 本计划默认“把 1 秒轮询改成 500 毫秒”指的是左栏冲刺刷新，即 [useWorkspaceSidebar.ts](../../src/modules/workspace/hooks/useWorkspaceSidebar.ts):138 的 `SPRINT_REFRESH_INTERVAL_MS`。
+- 本计划不包含把内容区异步任务状态轮询 `3000ms` 一并改短；如果后续要继续压缩真实出现时间，再单独评估 [useWorkspaceContentSections.ts](../../src/modules/workspace/hooks/useWorkspaceContentSections.ts):158。
 
 ### Task 1: 抽出“临时会话”纯函数和生命周期契约
 
@@ -167,7 +167,7 @@ Expected: FAIL，因为当前回调是无参回调，且代码里还没有 `task
 - 在 `useWorkspaceContentSections.ts` 里用 `ref` 保存 `taskKey -> 提交上下文`，不要依赖当前 UI 上的 `selectedProjectId`
 - 在 `useWorkspaceContentSections.ts` 里监听当前 task 的 `pollingStatus.session_id`，通过 `session-tracking-context.ts` 生成“首次 resolved”
 - 在同步完成、异步完成和终态错误分支里分别发 `completed / failed / timeout`
-- 在 `useWorkspaceLayout.ts` 把原来单纯的 `sidebar.refreshSessions()` 改成转发到新的侧栏跟踪入口，例如 `sidebar.trackSessionHint(hint)`；同时把 [types.ts](D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/modules/workspace/hooks/sidebar/types.ts):38 的 `UseWorkspaceSidebarResult` 一并补上这个接口
+- 在 `useWorkspaceLayout.ts` 把原来单纯的 `sidebar.refreshSessions()` 改成转发到新的侧栏跟踪入口，例如 `sidebar.trackSessionHint(hint)`；同时把 [types.ts](../../src/modules/workspace/hooks/sidebar/types.ts):38 的 `UseWorkspaceSidebarResult` 一并补上这个接口
 
 注意：
 
@@ -293,7 +293,7 @@ git commit -m "feat: show non-interactive optimistic sessions in left sidebar"
 
 **Step 3: 把间隔值改成 500 毫秒**
 
-把 [useWorkspaceSidebar.ts](D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/modules/workspace/hooks/useWorkspaceSidebar.ts):138 的：
+把 [useWorkspaceSidebar.ts](../../src/modules/workspace/hooks/useWorkspaceSidebar.ts):138 的：
 
 ```ts
 const SPRINT_REFRESH_INTERVAL_MS = 1000

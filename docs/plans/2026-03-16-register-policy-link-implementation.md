@@ -14,7 +14,7 @@
 
 **Files:**
 
-- Modify: `D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/components/auth/RegisterForm.tsx`
+- Modify: `%OASIS_SYNC_ROOT%/绿洲慧写3.0/绿洲前端/src/components/auth/RegisterForm.tsx`
 
 **Step 1: 删除勾选框相关状态**
 
@@ -39,7 +39,7 @@
 
 **Files:**
 
-- Create: `D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/components/auth/RegisterForm.test.tsx`
+- Create: `%OASIS_SYNC_ROOT%/绿洲慧写3.0/绿洲前端/src/components/auth/RegisterForm.test.tsx`
 
 **Step 1: 验证界面变化**
 

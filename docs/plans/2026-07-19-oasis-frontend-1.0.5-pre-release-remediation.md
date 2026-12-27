@@ -630,7 +630,7 @@ git status --short --branch
 
 证据目录：
 
-`D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\output\browser-evidence\2026-07-19-1.0.5-pre-release-remediation\`
+`%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\output\browser-evidence\2026-07-19-1.0.5-pre-release-remediation\`
 
 该目录必须在最终运行前不存在；若已经存在，不删除、不覆盖，改用第一个未占用的 `...-run02`、`...-run03` 后缀，并把同一绝对路径设置到 `OASIS_E2E_OUTPUT_DIR` 和账本。不得把旧 artifact 复制成新证据。
 

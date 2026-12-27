@@ -10,8 +10,8 @@
 
 ## 📍 项目位置
 
-**当前项目：** `C:\Users\TinaD\Desktop\codex`  
-**管理后台：** `C:\Users\TinaD\Desktop\AdminS`（完全独立的项目）
+**当前项目：** `%USERPROFILE%\Desktop\codex`  
+**管理后台：** `%USERPROFILE%\Desktop\AdminS`（完全独立的项目）
 
 ---
 
@@ -75,7 +75,7 @@
 ### 1. 安装依赖
 
 ```bash
-cd C:\Users\TinaD\Desktop\codex
+cd %USERPROFILE%\Desktop\codex
 npm install
 ```
 
@@ -204,7 +204,7 @@ VITE_API_BASE_URL=https://api.oasisintwrite.com
 
 ### 项目分离文档
 
-- `C:\Users\TinaD\Desktop\PROJECT-SEPARATION-GUIDE.md`
+- `%USERPROFILE%\Desktop\PROJECT-SEPARATION-GUIDE.md`
   完整的前后台分离说明
 
 ---
@@ -239,7 +239,7 @@ VITE_API_BASE_URL=https://api.oasisintwrite.com
 
 **管理后台（AdminS）是另一个完全独立的项目：**
 
-- 位置：`C:\Users\TinaD\Desktop\AdminS`
+- 位置：`%USERPROFILE%\Desktop\AdminS`
 - 技术：纯HTML + CSS + JavaScript
 - 用途：管理员后台管理
 - 运行：直接打开HTML文件

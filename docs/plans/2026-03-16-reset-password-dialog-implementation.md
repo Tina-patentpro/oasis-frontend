@@ -14,7 +14,7 @@
 
 **Files:**
 
-- Create: `D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/components/auth/ResetPasswordDialog.tsx`
+- Create: `%OASIS_SYNC_ROOT%/绿洲慧写3.0/绿洲前端/src/components/auth/ResetPasswordDialog.tsx`
 
 **Step 1: 创建弹窗结构**
 
@@ -30,7 +30,7 @@
 
 **Files:**
 
-- Modify: `D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/pages/auth/AuthPage.tsx`
+- Modify: `%OASIS_SYNC_ROOT%/绿洲慧写3.0/绿洲前端/src/pages/auth/AuthPage.tsx`
 
 **Step 1: 管理弹窗状态**
 
@@ -46,7 +46,7 @@
 
 **Files:**
 
-- Modify: `D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/pages/auth/AuthPage.test.tsx`
+- Modify: `%OASIS_SYNC_ROOT%/绿洲慧写3.0/绿洲前端/src/pages/auth/AuthPage.test.tsx`
 
 **Step 1: 维持失败测试转绿**
 

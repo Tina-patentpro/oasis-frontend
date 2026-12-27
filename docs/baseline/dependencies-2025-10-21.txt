@@ -1,4 +1,4 @@
-oasis-workspace@1.0.0 C:\Users\TinaD\Desktop\OIW网站\workarea
+oasis-workspace@1.0.0 %USERPROFILE%\Desktop\OIW网站\workarea
 +-- @emailjs/browser@4.4.1
 +-- @types/node@24.8.1
 +-- @types/react-dom@18.3.7

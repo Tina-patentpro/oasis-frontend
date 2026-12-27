@@ -1,13 +1,24 @@
 # 复制项目到OIW网站目录
 # 用途：将codex项目和AdminS项目复制到OIW网站目录
 
+# 只在明确指定的父目录中查找 codex、AdminS 和 OIW网站。
+# 示例：.\copy-to-oiw.ps1 -ProjectRoot 'D:\Projects'
+# 目标目录会被替换。请先核对路径，并备份 OIW网站 下已有的文件。
+param([string]$ProjectRoot)
+
 # 设置错误处理
 $ErrorActionPreference = "Stop"
 
 # 定义源路径和目标路径
-$sourceCodex = "C:\Users\TinaD\Desktop\codex"
-$sourceAdminS = "C:\Users\TinaD\Desktop\AdminS"
-$targetBase = "C:\Users\TinaD\Desktop\OIW网站"
+if ([string]::IsNullOrWhiteSpace($ProjectRoot) -or
+    $ProjectRoot -notmatch '^[a-zA-Z]:[\\/]' -or
+    [System.Management.Automation.WildcardPattern]::ContainsWildcardCharacters($ProjectRoot) -or
+    -not (Test-Path -LiteralPath $ProjectRoot -PathType Container)) {
+    throw '请用 -ProjectRoot 指定已有的本地绝对目录，不能包含通配符。'
+}
+$sourceCodex = Join-Path -Path $ProjectRoot -ChildPath 'codex'
+$sourceAdminS = Join-Path -Path $ProjectRoot -ChildPath 'AdminS'
+$targetBase = Join-Path -Path $ProjectRoot -ChildPath 'OIW网站'
 $targetWorkarea = Join-Path $targetBase "workarea"
 $targetAdminS = Join-Path $targetBase "AdminS"
 

@@ -16,7 +16,7 @@
 
 **Chosen Approach (Scheme 3):**
 
-- Generate `public/workspace-logo.webp` from `D:\OneDrive\4、董娣相关\2、产品和内容\专利撰写助手Logo.jpg`.
+- Generate `public/workspace-logo.webp` from `%OASIS_SYNC_ROOT%\2、产品和内容\专利撰写助手Logo.jpg`.
 - Resize onto a 48x48 canvas with aspect-ratio preservation and centered padding so the logo does not stretch.
 - Update all existing image-based logo references to the new WebP file.
 - Delete `public/workspace-logo.jpg` and `public/workspace-logo.png`.

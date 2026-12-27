@@ -6,7 +6,7 @@
 
 ## 现状
 
-- 当前上传区使用 [`src/components/workspace/InputSection.tsx`](D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/components/workspace/InputSection.tsx) 中的 [`src/components/ui/FileUpload.tsx`](D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/components/ui/FileUpload.tsx)。
+- 当前上传区使用 [`src/components/workspace/InputSection.tsx`](../../src/components/workspace/InputSection.tsx) 中的 [`src/components/ui/FileUpload.tsx`](../../src/components/ui/FileUpload.tsx)。
 - 现有校验只处理文件大小、文件类型和数量，没有处理文件名风险。
 - 业务要求是“提醒可能失败”，不是“禁止上传”。
 
@@ -32,7 +32,7 @@
 
 ## 技术设计
 
-- 在 [`src/components/ui/FileUpload.tsx`](D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/components/ui/FileUpload.tsx) 新增文件名风险检测辅助函数。
+- 在 [`src/components/ui/FileUpload.tsx`](../../src/components/ui/FileUpload.tsx) 新增文件名风险检测辅助函数。
 - 允许字符范围：
   - 中英文和其他常见文字字符
   - 数字
@@ -49,7 +49,7 @@
 
 ## 验证计划
 
-- 为 [`src/components/ui/__tests__/FileUpload.test.ts`](D:/OneDrive/4、董娣相关/绿洲慧写3.0/绿洲前端/src/components/ui/__tests__/FileUpload.test.ts) 增加用例：
+- 为 [`src/components/ui/__tests__/FileUpload.test.ts`](../../src/components/ui/__tests__/FileUpload.test.ts) 增加用例：
   - 风险文件名会显示提醒
   - 安全文件名不显示提醒
 - 运行 `npm test -- --runInBand src/components/ui/__tests__/FileUpload.test.ts`

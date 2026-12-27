@@ -4,7 +4,7 @@
 
 ## 关于输出形式的说明（重要）
 
-本次审计受**只读约束**限制,子代理无法创建或写入任何文件(包括 `docs/audit/2026-06-22-code-quality-audit.md`)。完整报告以下方文本形式呈现,由主代理代为保存到 `D:\OneDrive\4、董娣相关\3、绿洲慧写3.0\绿洲前端\docs\audit\2026-06-22-code-quality-audit.md`。报告中每一处结论都有命令输出或 `文件:行号` 作为证据。
+本次审计受**只读约束**限制,子代理无法创建或写入任何文件(包括 `docs/audit/2026-06-22-code-quality-audit.md`)。完整报告以下方文本形式呈现,由主代理代为保存到 `%OASIS_SYNC_ROOT%\3、绿洲慧写3.0\绿洲前端\docs\audit\2026-06-22-code-quality-audit.md`。报告中每一处结论都有命令输出或 `文件:行号` 作为证据。
 
 另:任务里提到的 `tsconfig.app.json` **在本项目中不存在**。本项目实际配置为 `tsconfig.json`(应用代码)+ `tsconfig.node.json`(仅 `vite.config.ts`)。后续审计请按此修正。
 
