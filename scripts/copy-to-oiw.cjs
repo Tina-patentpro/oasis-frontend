@@ -2,9 +2,16 @@ const fs = require('fs');
 const path = require('path');
 
 // 配置路径
-const SOURCE_CODEX = 'C:\\Users\\TinaD\\Desktop\\codex';
-const SOURCE_ADMINS = 'C:\\Users\\TinaD\\Desktop\\AdminS';
-const TARGET_BASE = 'C:\\Users\\TinaD\\Desktop\\OIW网站';
+// node copy-to-oiw.cjs "D:\Projects"  请先备份 OIW网站 下的目标目录。
+const projectRoot = process.argv[2];
+if (!projectRoot || !path.isAbsolute(projectRoot) || /[*?]/.test(projectRoot) ||
+    path.resolve(projectRoot) === path.parse(path.resolve(projectRoot)).root ||
+    !fs.existsSync(projectRoot) || !fs.statSync(projectRoot).isDirectory()) {
+    throw new Error('请指定已有的绝对父目录，不能使用根目录或通配符。');
+}
+const SOURCE_CODEX = path.join(projectRoot, 'codex');
+const SOURCE_ADMINS = path.join(projectRoot, 'AdminS');
+const TARGET_BASE = path.join(projectRoot, 'OIW网站');
 const TARGET_WORKAREA = path.join(TARGET_BASE, 'workarea');
 const TARGET_ADMINS = path.join(TARGET_BASE, 'AdminS');
 

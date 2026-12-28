@@ -5,9 +5,22 @@ echo 开始复制项目到OIW网站目录
 echo ========================================
 echo.
 
-set "SOURCE_CODEX=C:\Users\TinaD\Desktop\codex"
-set "SOURCE_ADMINS=C:\Users\TinaD\Desktop\AdminS"
-set "TARGET_BASE=C:\Users\TinaD\Desktop\OIW网站"
+setlocal DisableDelayedExpansion
+rem copy-to-oiw.bat "D:\Projects"  请先备份 OIW网站 下的目标目录。
+set "PROJECT_ROOT=%~1"
+if not defined PROJECT_ROOT goto :badProjectRoot
+if not "%PROJECT_ROOT:~1,2%"==":\" goto :badProjectRoot
+if not exist "%PROJECT_ROOT%\." goto :badProjectRoot
+set "PROJECT_ROOT=%~f1"
+if /i "%PROJECT_ROOT%"=="%~d1\" goto :badProjectRoot
+goto :projectRootReady
+:badProjectRoot
+echo 请指定本地绝对父目录，例如 D:\Projects
+exit /b 1
+:projectRootReady
+set "SOURCE_CODEX=%PROJECT_ROOT%\codex"
+set "SOURCE_ADMINS=%PROJECT_ROOT%\AdminS"
+set "TARGET_BASE=%PROJECT_ROOT%\OIW网站"
 set "TARGET_WORKAREA=%TARGET_BASE%\workarea"
 set "TARGET_ADMINS=%TARGET_BASE%\AdminS"
 
